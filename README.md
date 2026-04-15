@@ -1,6 +1,6 @@
 # 📊 Portafolio Balanceado con Activos Reales
 
-### Construcción progresiva y análisis riesgo-retorno
+### Análisis de asignación de capital y eficiencia riesgo-retorno
 
 ---
 
@@ -8,7 +8,7 @@
 
 En la gestión de inversiones, el rendimiento de un portafolio no depende únicamente de seleccionar activos con alto retorno esperado, sino de cómo estos se combinan para optimizar la relación entre riesgo y retorno.
 
-Este proyecto desarrolla un portafolio balanceado utilizando activos reales del mercado, con un enfoque en diversificación, asignación de capital y evaluación del desempeño histórico.
+Este proyecto desarrolla un portafolio balanceado con activos reales del mercado, enfocado en diversificación, asignación de capital y evaluación del desempeño histórico.
 
 ---
 
@@ -50,7 +50,7 @@ Se desarrollaron tres configuraciones:
 * SPY (60%)
 * TLT (40%)
 
-👉 Prioriza estabilidad y menor volatilidad
+👉 Prioriza estabilidad y control del riesgo
 
 ---
 
@@ -61,7 +61,7 @@ Se desarrollaron tres configuraciones:
 * AAPL (15%)
 * MSFT (15%)
 
-👉 Mayor retorno con mayor exposición al riesgo
+👉 Busca mayor retorno con mayor exposición al riesgo
 
 ---
 
@@ -73,30 +73,13 @@ Se desarrollaron tres configuraciones:
 * MSFT (15%)
 * QQQ (15%)
 
-👉 Equilibrio entre crecimiento y estabilidad
+👉 Combina crecimiento y estabilidad de forma eficiente
 
 ---
-
-
-
-## 📌 Resultados
-
-![Portfolio Comparison](reports/figures/portfolio_comparison.png)
-
-
-Se observó que:
-
-* 📉 El portafolio conservador presenta menor volatilidad, pero menor retorno (~9.8%)
-* 📈 El portafolio de crecimiento incrementa el retorno (~17%), con mayor riesgo
-* ⚖️ El portafolio balanceado logra el mejor desempeño (~18.9%) y mayor eficiencia
-
----
-
-## 🔍 Análisis de correlación
-
-![Correlation Heatmap](reports/figures/correlation_heatmap.png)
 
 ## 📉 Métricas utilizadas
+
+Para evaluar el desempeño de cada configuración se utilizaron métricas de rentabilidad, riesgo y eficiencia:
 
 * 📊 Retorno anualizado
 * 📉 Volatilidad
@@ -105,13 +88,43 @@ Se observó que:
 
 ---
 
+## 📊 Resultados
+
+La comparación acumulada de los tres portafolios muestra cómo cambia el desempeño al incorporar progresivamente activos de crecimiento:
+
+![Portfolio Comparison](reports/figures/portfolio_comparison.png)
+
+Se observa que:
+
+* El portafolio conservador presenta menor volatilidad, pero un crecimiento más limitado.
+* El portafolio de crecimiento ofrece mayor retorno, acompañado de fluctuaciones más pronunciadas.
+* El portafolio balanceado alcanza el mejor desempeño acumulado, combinando crecimiento con una volatilidad relativamente controlada.
+
+En conjunto, estos resultados muestran que una asignación estratégica del capital puede mejorar la eficiencia del portafolio sin depender únicamente de activos individuales de alto rendimiento.
+
+---
+
+## 🔍 Correlación entre activos
+
+![Correlation Heatmap](reports/figures/correlation_heatmap.png)
+
+El análisis de correlación muestra que los activos de renta variable presentan alta correlación entre sí, lo que implica que tienden a moverse en la misma dirección.
+
+En contraste, TLT presenta correlación negativa frente a los activos accionarios, reforzando su rol como componente defensivo dentro del portafolio.
+
+Esto respalda su inclusión como mecanismo de diversificación y ayuda a explicar por qué la combinación de activos mejora el perfil riesgo-retorno.
+
+---
+
 ## 🧠 Conclusiones
 
-La construcción de portafolios no depende únicamente de seleccionar activos con alto rendimiento, sino de cómo estos se combinan.
+La construcción de portafolios no depende únicamente de seleccionar activos con alto rendimiento, sino de cómo estos se combinan dentro de una estrategia de asignación de capital.
 
-La diversificación y la asignación estratégica del capital permiten mejorar la relación riesgo-retorno, logrando un desempeño más eficiente.
+El análisis mostró que la diversificación y la combinación de activos defensivos y de crecimiento permiten mejorar la relación riesgo-retorno del portafolio.
 
-👉 El portafolio balanceado se posiciona como la mejor alternativa al combinar crecimiento y estabilidad de manera consistente.
+El portafolio balanceado se posiciona como la alternativa más eficiente, al alcanzar el mejor desempeño acumulado y la mejor relación riesgo-retorno frente a las otras configuraciones.
+
+En síntesis, el principal hallazgo es que una buena construcción de portafolio puede ser más relevante que la selección individual de activos.
 
 ---
 
@@ -128,40 +141,51 @@ La diversificación y la asignación estratégica del capital permiten mejorar l
 
 ## 📂 Estructura del proyecto
 
-```
+```bash
 balanced-real-assets-portfolio/
 │
 ├── data/
 │   ├── raw/asset_prices.csv
-│   └── processed/
+│   
 │
 ├── notebooks/
-|   |__data_collection.jpnb
-|   |__exploratory_analysis.ipynb
-|   |__portfolio_construction.ipynb
-|
+│   ├── data_collection.ipynb
+│   ├── exploratory_analysis.ipynb
+│   └── portfolio_construction.ipynb
+│
 ├── reports/
-│   ├── figures/
-|       |__correlation_heatmap.png
-|       |__portfolio_comparison.png  
-|
-|── src/
+│   └── figures/
+│       ├── correlation_heatmap.png
+│       └── portfolio_comparison.png
+│
+├
 ├── README.md
 └── requirements.txt
 ```
 
 ---
+
 ## ⚙️ Instalación
 
-- python -m venv .venv
-- source .venv/bin/activate 
-- En Windows: .venv\Scripts\activate
-- pip install -r requirements.txt
+```bash
+python -m venv .venv
+source .venv/bin/activate
+# En Windows:
+.venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+---
 
 ## 🚀 Autor
 
 Proyecto desarrollado como parte de transición profesional hacia **Data Science aplicada a inversión, riesgo y análisis financiero**.
 
+---
+
 ## 💡 Insight clave
 
-“No se trata de elegir el mejor activo, sino de construir el mejor portafolio.”
+ La diversificación no elimina el riesgo, pero permite gestionarlo de forma más eficiente.
+
+
